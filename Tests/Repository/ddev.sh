@@ -126,11 +126,16 @@ assert_contains .ddev/commands/web/install-all 'ddev install-v12'
 assert_contains .ddev/commands/web/install-all 'ddev install-v13'
 assert_contains .ddev/commands/web/install-all 'ddev install-v14'
 
-assert_contains "$landing" '#2F99A4'
-assert_contains "$landing" '#FF4D00'
-assert_contains "$landing" '#585961'
-assert_contains "$landing" "'Raleway'"
-assert_contains "$landing" "'Open Sans'"
+assert_contains "$landing" '#2563EB'
+assert_contains "$landing" '#15171C'
+assert_contains "$landing" '#F5F3EE'
+assert_contains "$landing" "'Manrope'"
+assert_contains "$landing" "'IBM Plex Sans'"
+assert_contains "$landing" 'https://www.lufox.de/en/imprint/'
+assert_contains "$landing" 'https://www.lufox.de/en/data-protection/'
+assert_not_contains "$landing" '#2F99A4'
+assert_not_contains "$landing" '#FF4D00'
+assert_not_contains "$landing" 'Netresearch'
 assert_contains "$landing" 'https://www.lufox.de/'
 assert_contains "$landing" 'Lufox Digital GmbH'
 assert_contains "$landing" 'admin'
@@ -139,7 +144,9 @@ assert_contains "$landing" ':focus-visible'
 assert_not_contains "$landing" 'fonts.googleapis.com'
 assert_not_contains "$landing" 'docs.nr-browser-ai.ddev.site'
 test "$(rg -o '<svg(?:[ >])' "$landing" | wc -l)" -eq 1 \
-    || fail "landing page must contain the official symbol-only SVG exactly once"
+    || fail "landing page must contain the official Lufox logo SVG exactly once"
+assert_contains "$landing" 'viewBox="134.3 94.6 1340.4 335.4"'
+assert_contains "$landing" '<path fill="#2563EB" d="M423.4276,97.6833'
 
 for version in v12 v13 v14; do
     assert_contains "$landing" "https://${version}.nr-browser-ai.ddev.site/"

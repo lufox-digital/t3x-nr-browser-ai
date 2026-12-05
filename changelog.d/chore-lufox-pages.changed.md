@@ -1,0 +1,1 @@
+- The DDEV landing page uses the Lufox small-page design (logo, palette, Manrope and IBM Plex Sans, footer with imprint and data protection links), and the assistant stylesheet replaces the Netresearch teal and orange with Lufox brand blue, ink and the beige tint; the `--nr-*` custom property names stay, so site overrides keep working.
