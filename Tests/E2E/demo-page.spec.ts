@@ -64,10 +64,14 @@ test('published demo page requests nothing from a third party', async ({page}) =
     await page.evaluate(() => document.fonts.ready);
 
     expect(external).toEqual([]);
+    // Every self-hosted Lufox face the page and the assistant widget use.
     const loadedFonts = await page.evaluate(
-        () => [...document.fonts].filter(face => face.status === 'loaded').length,
+        () => [...document.fonts]
+            .filter(face => face.status === 'loaded')
+            .map(face => `${face.family.replaceAll(/["']/g, '')} ${face.weight}`)
+            .sort(),
     );
-    expect(loadedFonts).toBeGreaterThanOrEqual(4);
+    expect(loadedFonts).toEqual(['IBM Plex Sans 400', 'IBM Plex Sans 600', 'Manrope 700']);
 });
 
 // Both languages and both colour schemes. A light-only audit of one page says

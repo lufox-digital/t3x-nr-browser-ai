@@ -143,10 +143,33 @@ assert_contains "$landing" 'Joh316!!'
 assert_contains "$landing" ':focus-visible'
 assert_not_contains "$landing" 'fonts.googleapis.com'
 assert_not_contains "$landing" 'docs.nr-browser-ai.ddev.site'
-test "$(rg -o '<svg(?:[ >])' "$landing" | wc -l)" -eq 1 \
-    || fail "landing page must contain the official Lufox logo SVG exactly once"
-assert_contains "$landing" 'viewBox="134.3 94.6 1340.4 335.4"'
-assert_contains "$landing" '<path fill="#2563EB" d="M423.4276,97.6833'
+# Logos: the header carries the light-surface logo and the dark-surface logo
+# and shows the one matching prefers-color-scheme; the footer sits on the dark
+# surface in both schemes and carries the dark-surface logo. No other SVG.
+landing_header=$(sed -n '/^<header>/,/^<\/header>/p' "$landing")
+landing_footer=$(sed -n '/^<footer>/,/^<\/footer>/p' "$landing")
+logo_light='<path fill="#000000" d="M220.4742'
+logo_dark='<path fill="#FFFFFF" d="M220.4742'
+count_fixed() {
+    { rg -o --fixed-strings -- "$1" || true; } | wc -l
+}
+test "$(rg -o '<svg(?:[ >])' "$landing" | wc -l)" -eq 3 \
+    || fail "landing page must contain exactly three logo SVGs (header light, header dark, footer)"
+test "$(count_fixed '<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="335" viewBox="134.3 94.6 1340.4 335.4">' < "$landing")" -eq 3 \
+    || fail "every landing page SVG must be an unchanged Lufox horizontal logo"
+test "$(count_fixed "$logo_light" <<< "$landing_header")" -eq 1 \
+    || fail "landing page header must contain the light-surface logo exactly once"
+test "$(count_fixed "$logo_dark" <<< "$landing_header")" -eq 1 \
+    || fail "landing page header must contain the dark-surface logo exactly once"
+test "$(count_fixed "$logo_dark" <<< "$landing_footer")" -eq 1 \
+    || fail "landing page footer must contain the dark-surface logo exactly once"
+test "$(count_fixed "$logo_light" <<< "$landing_footer")" -eq 0 \
+    || fail "landing page footer must not contain the light-surface logo"
+test "$(count_fixed '<path fill="#2563EB" d="M423.4276,97.6833' < "$landing")" -eq 3 \
+    || fail "every landing page logo must keep the brand-blue head"
+assert_contains "$landing" "$(cat demo/lufox_horizontal_schwarz-blau.svg)"
+assert_contains "$landing" '<meta name="color-scheme" content="light dark">'
+assert_contains "$landing" '@media (prefers-color-scheme: dark)'
 
 for version in v12 v13 v14; do
     assert_contains "$landing" "https://${version}.nr-browser-ai.ddev.site/"
