@@ -9,7 +9,7 @@
 Browser AI
 ==========
 
-.. image:: /Images/netresearch-underline.svg
+.. image:: /Images/lufox-underline.svg
    :alt:
    :width: 200px
    :class: no-border
@@ -135,7 +135,7 @@ Developed and maintained by
 
    .. card:: [n] A Lufox extension
 
-      .. image:: /Images/netresearch-underline.svg
+      .. image:: /Images/lufox-underline.svg
          :alt:
          :width: 120px
          :class: no-border

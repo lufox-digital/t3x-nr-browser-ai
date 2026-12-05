@@ -59,8 +59,8 @@ assert_contains 'chrome://on-device-internals' "${root_dir}/Documentation/User/B
 assert_contains 'Content-Security-Policy' "${root_dir}/Documentation/Security/Privacy.rst"
 assert_contains 'CC BY 4.0' "${root_dir}/Documentation/Index.rst"
 assert_contains '[n] A Lufox extension' "${root_dir}/Documentation/Index.rst"
-assert_contains '/Images/netresearch-underline.svg' "${root_dir}/Documentation/Index.rst"
-assert_contains '<rect width="200" height="4" rx="2" fill="#2F99A4"/>' \
-    "${root_dir}/Documentation/Images/netresearch-underline.svg"
+assert_contains '/Images/lufox-underline.svg' "${root_dir}/Documentation/Index.rst"
+assert_contains '<rect width="200" height="4" rx="2" fill="#2563EB"/>' \
+    "${root_dir}/Documentation/Images/lufox-underline.svg"
 
 printf 'Documentation assertions passed.\n'
