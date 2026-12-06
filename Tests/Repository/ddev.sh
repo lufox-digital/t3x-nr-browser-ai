@@ -167,6 +167,7 @@ test "$(count_fixed "$logo_light" <<< "$landing_footer")" -eq 0 \
     || fail "landing page footer must not contain the light-surface logo"
 test "$(count_fixed '<path fill="#2563EB" d="M423.4276,97.6833' < "$landing")" -eq 3 \
     || fail "every landing page logo must keep the brand-blue head"
+assert_file demo/lufox_horizontal_schwarz-blau.svg
 assert_contains "$landing" "$(cat demo/lufox_horizontal_schwarz-blau.svg)"
 assert_contains "$landing" '<meta name="color-scheme" content="light dark">'
 assert_contains "$landing" '@media (prefers-color-scheme: dark)'
