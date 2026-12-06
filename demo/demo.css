@@ -11,39 +11,11 @@
  * 5.17:1 on white, so text and links are ink (#15171C, links underlined) and
  * brand blue marks focus rings, borders and small graphic accents only.
  * Manrope sets headlines and card titles, IBM Plex Sans body text, buttons and
- * labels. Raleway and Open Sans stay declared for the assistant widget, whose
- * shipped stylesheet (Resources/Public/Css/Assistant.css) names them.
+ * labels, here and in the assistant widget, whose shipped stylesheet
+ * (Resources/Public/Css/Assistant.css) names the same two families.
  */
 
-@font-face {
-    font-family: 'Raleway';
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url('../fonts/raleway-latin-600-normal.woff2') format('woff2');
-}
-@font-face {
-    font-family: 'Raleway';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url('../fonts/raleway-latin-700-normal.woff2') format('woff2');
-}
-@font-face {
-    font-family: 'Open Sans';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('../fonts/open-sans-latin-400-normal.woff2') format('woff2');
-}
-@font-face {
-    font-family: 'Open Sans';
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url('../fonts/open-sans-latin-600-normal.woff2') format('woff2');
-}
-/* Lufox fonts of the shared site shell (SIL OFL 1.1; licences in fonts/). */
+/* Lufox fonts, shared by the site shell and the assistant widget (SIL OFL 1.1; licences in fonts/). */
 @font-face {
     font-family: 'Manrope';
     font-style: normal;

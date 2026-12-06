@@ -96,8 +96,6 @@ $expectedDevDependencies = [
     "@axe-core/playwright",
     "@fontsource/ibm-plex-sans",
     "@fontsource/manrope",
-    "@fontsource/open-sans",
-    "@fontsource/raleway",
     "@playwright/test",
     "@types/dom-chromium-ai",
     "@types/node",
