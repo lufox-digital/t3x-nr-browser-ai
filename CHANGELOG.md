@@ -9,6 +9,69 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-09
+
+### Added
+
+- PHP 8.6 is allowed in `ext_emconf.php`, tested in CI and listed among the
+  supported versions in the documentation.
+
+### Changed
+
+- References to reusable workflows, container images, Renovate presets and the
+  GitHub API name the renamed organisation `lufox-digital`.
+- The extension icon is the Lufox head in white on the blue Lufox tile, and
+  its title names the extension and Lufox Digital GmbH. It replaces the
+  Netresearch logo.
+- The demo page body uses the Lufox colours and fonts in light and dark mode
+  (ink text and underlined links, brand blue for focus rings and accents, no
+  gradients or shadows; dark colours on screen only, so printouts keep paper
+  colours), names Lufox Digital GmbH in the footer, metadata and project
+  manifest, links contact, imprint and privacy to www.lufox.de, uses the Lufox
+  head as favicon and renders the social cards with the Lufox logo, colours
+  and fonts.
+- The DDEV landing page uses the Lufox small-page design (logo, palette,
+  footer with the logo for dark surfaces and imprint and data protection
+  links) in a light and a dark colour scheme, and the assistant stylesheet
+  replaces the Netresearch teal and orange with Lufox brand blue, ink and the
+  beige tint; the `--nr-*` custom property names stay, so site overrides keep
+  working. The landing page names Manrope and IBM Plex Sans without loading
+  them: they render where they are installed, the system fallback elsewhere.
+- The assistant stylesheet names Manrope for headlines and IBM Plex Sans for
+  text and buttons instead of Raleway and Open Sans; it loads no font files,
+  so the site has to provide them, and the system fallback renders otherwise.
+  The demo page self-hosts only the Lufox fonts.
+- The copyright lines in the file headers of test fixtures name Lufox Digital
+  GmbH.
+- The standalone page header under `demo/site-shell/` uses the Lufox colours
+  and fonts (Manrope, IBM Plex Sans), synced from the shared site shell in
+  netresearch/netresearch.github.io; the demo ships both fonts with their OFL
+  licences.
+- The standalone page header under `demo/site-shell/` shows the Lufox head
+  instead of the Netresearch symbol and links it to https://www.lufox.de/,
+  synced from the shared site shell in netresearch/netresearch.github.io.
+- The heading underline of the manual is `lufox-underline.svg` in the Lufox
+  blue `#2563EB`; it replaces the teal `netresearch-underline.svg`.
+- `Build/Scripts/verify-harness.sh` is re-synced with `verify-harness.sh` from
+  agent-harness-skill v1.11.2. The CaptainHook check reads `composer.json` as
+  JSON and counts a permitted `captainhook/hook-installer` unless
+  `composer.lock` or the installed-package list lacks it, the platform comes
+  from `PLATFORM`, then from the CI variables (`GITHUB_ACTIONS`, `GITLAB_CI`),
+  then from the origin remote's host, then from the CI configuration in the
+  repository, and is GitHub when none of these names one, and the
+  shipped-checkpoint check finds the runner in GitLab `include: local` files
+  and `.gitea/workflows` but not in comments.
+- `Build/Scripts/verify-harness.sh` is re-synced with the agent-harness
+  skill's current `verify-harness.sh`. Level 3 now also reports a missing
+  `.harness/checkpoints.yml` (a warning, or a failure when a CI job runs
+  `run-shipped-checkpoints`) and counts an enabled `captainhook/hook-installer`
+  plugin as git-hook auto-setup.
+- The extension metadata names Lufox Digital GmbH, formerly Netresearch DTT
+  GmbH, as author and author company with the address `typo3@lufox.de` in
+  `ext_emconf.php` and `composer.json`, and the homepage and support links
+  point to the renamed GitHub organisation `lufox-digital`. The Composer
+  package name, PHP namespaces and extension key stay unchanged.
+
 ## [0.9.0] - 2026-11-14
 
 ### Added
@@ -324,6 +387,7 @@ this entry covers the extension as a whole.
 - Chrome 148 or newer for the assistant itself; other browsers receive the
   configured fallback.
 
+[0.9.1]: https://github.com/lufox-digital/t3x-nr-browser-ai/releases/tag/v0.9.1
 [0.9.0]: https://github.com/netresearch/t3x-nr-browser-ai/releases/tag/v0.9.0
 [0.8.0]: https://github.com/netresearch/t3x-nr-browser-ai/releases/tag/v0.8.0
 [0.7.1]: https://github.com/netresearch/t3x-nr-browser-ai/releases/tag/v0.7.1
