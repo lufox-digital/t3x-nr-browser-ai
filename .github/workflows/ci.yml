@@ -39,6 +39,7 @@ jobs:
     permissions:
       contents: read
     with:
+      runner-pin-test-php: "8.4"
       php-versions: '["8.2","8.3","8.4"]'
       typo3-versions: '["^12.4"]'
       run-cgl: false
