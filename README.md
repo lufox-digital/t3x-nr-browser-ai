@@ -171,4 +171,8 @@ The extension source is licensed under GPL-2.0-or-later. See
 [LICENSE](LICENSE). The manual in `Documentation/` is licensed under
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+The Lufox icon at `Resources/Public/Icons/Extension.svg` is distributed under
+the license of the extension, GPL-2.0-or-later. Lufox and its logo are
+trademarks of Lufox Digital GmbH; the license grants no trademark rights.
+
 Developed and maintained by [Lufox Digital GmbH](https://www.lufox.de/)
