@@ -11,7 +11,8 @@ Thin callers of shared Lufox reusables plus two repo-local jobs.
 | Workflow | Purpose |
 |----------|---------|
 | `ci.yml` | Test matrix via `lufox-digital/typo3-ci-workflows/ci.yml`: PHP 8.2-8.6 x TYPO3 ^13.4/^14.3 (full), PHP 8.2-8.4 x ^12.4 (compat, reduced checks); `browser` job (typecheck, vitest+coverage, rebuild, `git diff --exit-code -- Resources/Public`); `repository` job running the contract scripts |
-| `checks.yml` | Security/quality reusables (security, betterleaks, zizmor, fuzz, license-check, CodeQL, scorecard, dependency-review, pr-quality) feeding the single required `All security checks` gate |
+| `checks.yml` | Security/quality reusables (security, betterleaks, zizmor, php-checks, CodeQL, scorecard, dependency-review) feeding the single required `All security checks` gate |
+| `pr-quality.yml` | PR size check and auto-approval reusable |
 | `harness-verify.yml` | Agent-harness consistency via `Build/Scripts/verify-harness.sh` (exit 2 = warnings only, passes) |
 | `release.yml` / `ter-publish.yml` | Release and manual TER publishing reusables |
 | `pages.yml` | Builds and publishes the demo page from source |
