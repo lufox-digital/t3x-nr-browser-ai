@@ -29,6 +29,7 @@ jobs:
       typo3-versions: '["^13.4","^14.3"]'
       run-functional-tests: true
       functional-test-db: sqlite
+      compact-jobs: true
       upload-coverage: true
       coverage-tool: xdebug
     secrets:
@@ -47,6 +48,7 @@ jobs:
       run-rector: false
       run-functional-tests: true
       functional-test-db: sqlite
+      compact-jobs: true
       upload-coverage: false
       # `only-for` declares the versions on which a dependency is retained;
       # because this call contains only ^12.4, the PHPStan-heavy meta-package

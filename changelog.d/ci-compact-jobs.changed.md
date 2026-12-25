@@ -1,0 +1,1 @@
+- CI runs the unit and functional tests of a PHP/TYPO3 combination in one job (`compact-jobs`). The tests and the combinations stay the same.
