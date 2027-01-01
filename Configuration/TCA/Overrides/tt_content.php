@@ -17,7 +17,7 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
-defined('TYPO3') || exit;
+defined('TYPO3') || exit();
 
 $isTypo3V14OrNewer = GeneralUtility::makeInstance(Typo3Version::class)->getMajorVersion() >= 14;
 
