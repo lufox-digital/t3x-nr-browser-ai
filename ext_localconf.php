@@ -16,7 +16,7 @@ use Netresearch\NrBrowserAi\Controller\AssistantController;
 use Netresearch\NrBrowserAi\Controller\FormAssistantController;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
-defined('TYPO3') || exit;
+defined('TYPO3') || exit();
 
 ExtensionUtility::configurePlugin(
     'NrBrowserAi',
